@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Years</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #654321 0%, #8B4513 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .letter-container {
+      max-width: 500px;
+      width: 100%;
+      background: linear-gradient(135deg, #FFF8DC 0%, #F5DEB3 50%, #FFF8DC 100%);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      padding: 40px 30px;
+      position: relative;
+      border: 4px solid #DEB887;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stamp {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 60px;
+      height: 60px;
+      border: 2px solid #8B0000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+      transform: rotate(12deg);
+      font-size: 9px;
+      color: #8B0000;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .mail-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      opacity: 0.5;
+    }
+
+    .header-info {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: #333;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .heart-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 20px;
+      display: block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .main-title {
+      text-align: center;
+      color: #8B0000;
+      font-size: 48px;
+      font-family: cursive;
+      margin: 10px 0;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      color: #444;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .volume {
+      text-align: center;
+      font-size: 24px;
+      color: #666;
+      font-style: italic;
+      margin: 20px 0;
+    }
+
+    .tagline {
+      text-align: center;
+      font-style: italic;
+      color: #666;
+      margin: 40px 0 30px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: block;
+      margin: 30px auto;
+      padding: 15px 40px;
+      background: #8B0000;
+      color: #FFF8DC;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #A52A2A;
+      transform: scale(1.05);
+    }
+
+    .date-info {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: #333;
+      margin-top: 30px;
+    }
+
+    /* PAGE 2 */
+    .letter-scroll {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .page2-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .page2-title {
+      color: #8B0000;
+      font-size: 32px;
+      font-family: cursive;
+    }
+
+    .page2-subtitle {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin-top: 10px;
+    }
+
+    .page2-meta {
+      font-size: 11px;
+      font-style: italic;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* SPOTIFY */
+    .spotify-player {
+      margin: 20px 0 30px;
+      opacity: 0.85;
+    }
+
+    .spotify-player iframe {
+      filter: sepia(20%) saturate(80%);
+    }
+
+    .letter-title {
+      text-align: center;
+      color: #8B0000;
+      font-size: 28px;
+      font-family: cursive;
+      margin: 30px 0;
+    }
+
+    .letter-content {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .letter-content p {
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      font-style: italic;
+      color: #8B0000;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .btn-back {
+      background: #B8860B;
+    }
+
+    .btn-back:hover {
+      background: #DAA520;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="letter-container">
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="page active">
+      <div class="stamp">SPECIAL<br>DELIVERY</div>
+
+      <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="2">
+        <path d="M4 4h16v16H4z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+
+      <div class="header-info">
+        FROM: Your Friends, Diego Leith.
+      </div>
+
+      <svg class="heart-icon" viewBox="0 0 24 24" fill="#8B0000">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23z"></path>
+      </svg>
+
+      <h1 class="main-title">My Dearest</h1>
+      <h1 class="main-title">Happy New Year</h1>
+
+      
+      <p class="volume">Wishing you a year as bright as your smile</p>
+        <p class="volume">And as warm as your heart</p>
+
+      <p class="tagline">let's write what we can't say</p>
+
+      <button class="btn" onclick="showPage(2)">Open Letter</button>
+
+      <div class="date-info">
+        <span>December 31, 2025</span>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="page">
+      <div class="letter-scroll">
+
+        <div class="page2-header">
+          <h2 class="page2-title">12 new chapters</h2>
+          <h2 class="page2-title">365 new chances.</h2>
+          <p class="page2-subtitle"> It's time to write a new story</p>
+          <p class="page2-meta">You always can begin again.</p>
+        </div>
+
+        <!-- SPOTIFY EMBED -->
+        <div class="spotify-player">
+          <iframe
+            data-testid="embed-iframe" 
+            style="border-radius:12px" 
+            src="https://open.spotify.com/embed/track/4dtP86vkhzwNXCFpCtizce?utm_source=generator" 
+            width="100%" height="152" frameBorder="0" 
+            allowfullscreen="" 
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <h3 class="letter-title"> A LETTER TO YOU</h3>
+
+        <div class="letter-content">
+          <p>
+            Maybe this year didn't go exactly as you had planned.
+            Maybe you made a few mistakes.
+            Maybe you didn't achieve all you hoped for.
+            And maybe some of the plans that you had for the future, competely fell apart.
+            And there's things that dont make sense.
+            And some of it might be painful.
+            And some of it might even bring you to tears.
+            </p>
+
+            <p>
+                But that's okay.
+                Every single thing that happened this year, happened according to God's plan.
+                Every single thing that happened this year, happened for a specific reason.
+                Because now you're walking into 2026, wiser, better, stronger, and more of the human that God has called you to be.
+                Now you're walking into 2026 more confident, more aware, more focused, and more determined.
+            </p>
+
+          <p class="highlight">I Owe and Respect you a lot.</p>
+            <p>
+                So, as you step into this new year, remember to embrace every moment with an open heart.
+                Remember to cherish the lessons learned and the growth achieved.
+                Remember to celebrate the victories, no matter how small they may seem.
+                And remember to keep moving forward, with faith, hope, and love guiding your way.
+          </p>
+
+          <p class="signature" style="text-align:right;font-style:italic;">
+            Forever you friends, Diego Leith.<br />Someone who cares
+          </p>
+        </div>
+      </div>
+
+      <button class="btn btn-back" onclick="showPage(1)">Back to Cover</button>
+    </div>
+  </div>
+
+  <script>
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + page).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
